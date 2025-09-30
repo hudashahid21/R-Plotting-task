@@ -1,0 +1,59 @@
+# Load required libraries
+library(ggplot2)
+
+# ---------------- Compare Plot (Mobiles Battery vs Backup in 3 Days) ----------------
+days <- c("Day 1", "Day 2", "Day 3")
+mobiles <- c("Mobile A", "Mobile B", "Mobile C")
+
+# Battery data (mAh)
+battery_mah <- data.frame(
+  Day = rep(days, times=3),
+  Value = c(4000, 4100, 4050,
+            5000, 4950, 5100,
+            4500, 4600, 4550),
+  Mobile = rep(mobiles, each=3),
+  Type = "Battery (mAh)"
+)
+
+# Backup data (hours)
+backup_hours <- data.frame(
+  Day = rep(days, times=3),
+  Value = c(12, 13, 12.5,
+            15, 14.5, 15.5,
+            13, 13.5, 14),
+  Mobile = rep(mobiles, each=3),
+  Type = "Backup (hrs)"
+)
+
+# Combine datasets
+compare_data <- rbind(battery_mah, backup_hours)
+
+# Plot
+ggplot(compare_data, aes(x=Day, y=Value, color=Mobile, linetype=Type, group=interaction(Mobile, Type))) +
+  geom_line(size=1) +
+  geom_point(size=2) +
+  labs(title="Comparison of Mobiles: Battery (mAh) vs Backup (hrs) over 3 Days",
+       y="Values") +
+  theme_minimal()
+
+
+# ---------------- Pie Chart (Cryptocurrencies Market Value) ----------------
+crypto <- data.frame(
+  Name = c("Bitcoin", "Ethereum", "Binance Coin", "Solana", "Cardano"),
+  MarketValue = c(800, 400, 150, 100, 50) # Example in Billions
+)
+
+# Pie chart
+pie(crypto$MarketValue,
+    labels = paste(crypto$Name, round(crypto$MarketValue/sum(crypto$MarketValue)*100, 1), "%"),
+    main="Cryptocurrencies Market Value Distribution",
+    col=rainbow(length(crypto$Name)))
+
+
+# ---------------- Bar Chart (Cryptocurrencies Market Value) ----------------
+ggplot(crypto, aes(x=Name, y=MarketValue, fill=Name)) +
+  geom_bar(stat="identity", width=0.6) +
+  labs(title="Cryptocurrencies Market Value",
+       x="Cryptocurrency",
+       y="Market Value (Billion $)") +
+  theme_minimal()
